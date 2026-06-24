@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arapça Kelime Kartları & Gelişmiş Gramer Portalı</title>
+  <!-- Google Fonts: Inter ve Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Tajawal', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 3D Flip Card Effect */
+    .perspective { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake-animation { animation: shake 0.3s ease-in-out; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-100">
+          <i class="fa-solid fa-graduation-cap text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-slate-900 leading-tight">Arapça Kelime & Gelişmiş Gramer Portalı</h1>
+          <p class="text-xs text-slate-500">Tam Akademik Çekimler, Beş Parmak Metodu ve 50 Temel Fiil Sözlüğü</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <button id="mode-flashcards-btn" onclick="switchMode('flashcards')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-indigo-600 shadow-sm">
+          <i class="fa-regular fa-clone mr-1"></i>Kartlar
+        </button>
+        <button id="mode-quiz-btn" onclick="switchMode('quiz')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-list-check mr-1"></i>Kelime Testi
+        </button>
+        <button id="mode-matching-btn" onclick="switchMode('matching')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-puzzle-piece mr-1"></i>Eşleştirme
+        </button>
+        <button id="mode-grammar-btn" onclick="switchMode('grammar')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-book-open mr-1"></i>Gramer & Fiiller
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow grid grid-cols-1 lg:grid-cols-4 gap-6 w-full">
+    
+    <!-- Controls Sidebar -->
+    <aside id="main-sidebar" class="lg:col-span-1 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-5 w-full">
+      <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+        <i class="fa-solid fa-sliders text-indigo-500"></i>
+        <h2 class="font-semibold text-slate-900">Çalışma Ayarları</h2>
+      </div>
+
+      <!-- Unit Selector -->
+      <div>
+        <label for="unit-select" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">ÜNİTE SEÇİMİ</label>
+        <select id="unit-select" onchange="onFilterChange()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">Tüm Üniteler (1 - 8)</option>
+          <option value="1">Ünite 1: Kişisel Bilgiler, Eğitim ve Hobiler</option>
+          <option value="2">Ünite 2: Aile, Akrabalar ve Belgeler</option>
+          <option value="3">Ünite 3: Üniversite ve Akademik Bölümler</option>
+          <option value="4">Ünite 4: İş Hayatı, Meslekler ve İlanlar</option>
+          <option value="5">Ünite 5: Zaman Sıklık Zarfları ve Rutinler</option>
+          <option value="6">Ünite 6: Günlük Rutinler ve Hayat Akışı</option>
+          <option value="7">Ünite 7: Yemekler, Malzemeler ve Restoran</option>
+          <option value="8">Ünite 8: Ev Tanıtımı, Eşyalar ve Bölümler</option>
+        </select>
+      </div>
+
+      <!-- Category Selector -->
+      <div>
+        <label for="category-select" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">KATEGORİ SEÇİMİ</label>
+        <select id="category-select" onchange="onFilterChange()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">Tüm Kategoriler</option>
+          <option value="isimler">İsimler</option>
+          <option value="fiiller">Fiiller</option>
+          <option value="sifatlar">Sıfatlar, Zarflar ve Diğerleri</option>
+          <option value="kaliplar">Kalıplar ve İfadeler</option>
+        </select>
+      </div>
+
+      <!-- Direction Toggle -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">SORU YÖNÜ</label>
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+          <button id="dir-ar-tr-btn" onclick="setDirection('ar-tr')" class="py-2 text-xs font-medium rounded-lg text-center bg-white text-slate-800 shadow-sm">
+            Arapça ➔ Türkçe
+          </button>
+          <button id="dir-tr-ar-btn" onclick="setDirection('tr-ar')" class="py-2 text-xs font-medium rounded-lg text-center text-slate-600 hover:text-slate-900">
+            Türkçe ➔ Arapça
+          </button>
+        </div>
+      </div>
+
+      <!-- Info Card -->
+      <div class="bg-indigo-50/50 rounded-xl p-4 border border-indigo-100">
+        <div class="flex gap-2.5 items-start">
+          <i class="fa-solid fa-circle-info text-indigo-500 mt-0.5"></i>
+          <div>
+            <h4 class="text-xs font-semibold text-indigo-900">İstatistikler</h4>
+            <p id="pool-count-text" class="text-xs text-indigo-700 mt-1">Yükleniyor...</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Interactive Work Area -->
+    <section id="work-area" class="lg:col-span-3 flex flex-col gap-6">
+
+      <!-- Alert when pool is empty -->
+      <div id="empty-state" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-8 text-center my-auto">
+        <i class="fa-solid fa-triangle-exclamation text-amber-500 text-4xl mb-3"></i>
+        <h3 class="font-bold text-amber-950 text-lg">Seçilen kriterlerde kelime bulunamadı</h3>
+        <p class="text-sm text-amber-700 mt-1">Lütfen ünite veya kategori filtrelerinizi değiştirerek tekrar deneyiniz.</p>
+      </div>
+
+      <!-- MOD 1: FLASHCARDS VIEW -->
+      <div id="flashcards-view" class="space-y-6">
+        <div class="flex justify-center items-center py-6">
+          <div class="w-full max-w-xl aspect-[1.6/1] perspective cursor-pointer" onclick="toggleCardFlip()">
+            <div id="flashcard" class="relative w-full h-full duration-500 transform-style-3d preserve-3d shadow-xl rounded-3xl border border-slate-100">
+              <!-- Front -->
+              <div class="absolute inset-0 w-full h-full backface-hidden bg-white rounded-3xl p-6 flex flex-col justify-between items-center text-center">
+                <span class="text-xs font-semibold uppercase tracking-widest text-slate-400" id="card-front-type">KART ÖNÜ</span>
+                <div class="my-auto">
+                  <h3 id="card-front-text" class="text-2xl sm:text-3xl md:text-4xl font-bold font-arabic leading-relaxed text-slate-800 py-4">...</h3>
+                </div>
+                <span class="text-xs text-indigo-500 bg-indigo-50 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+                  <i class="fa-solid fa-rotate"></i> Çevirmek için tıkla
+                </span>
+              </div>
+              <!-- Back -->
+              <div class="absolute inset-0 w-full h-full backface-hidden bg-indigo-900 rounded-3xl p-6 flex flex-col justify-between items-center text-center rotate-y-180">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-300" id="card-back-type">ANLAMI</span>
+                <div class="my-auto">
+                  <h3 id="card-back-text" class="text-xl md:text-2xl font-semibold text-white px-2">...</h3>
+                </div>
+                <span class="text-xs text-indigo-200 bg-indigo-950/50 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+                  <i class="fa-solid fa-rotate"></i> Çevirmek için tıkla
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button onclick="shuffleFlashcards()" class="p-2.5 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors" title="Karıştır">
+              <i class="fa-solid fa-shuffle text-sm"></i>
+            </button>
+            <div class="text-sm font-medium text-slate-600">
+              Kart: <span id="card-index-current">0</span> / <span id="card-index-total">0</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button onclick="prevCard()" class="flex-1 sm:flex-none px-5 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-chevron-left text-xs"></i> Önceki
+            </button>
+            <button onclick="nextCard()" class="flex-1 sm:flex-none px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition-all shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+              Sonraki <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOD 2: QUIZ VIEW -->
+      <div id="quiz-view" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-8">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">İlerleme</p>
+              <div class="flex items-center gap-2">
+                <div class="w-24 bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div id="quiz-progress-bar" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+                </div>
+                <span class="text-xs font-bold text-slate-600" id="quiz-progress-text">0/10</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Doğru Oranı</p>
+              <span class="text-sm font-bold text-emerald-600" id="quiz-score-text">0 Doğru</span>
+            </div>
+          </div>
+          <div class="text-center py-6 space-y-3">
+            <span class="text-xs font-semibold text-indigo-500 bg-indigo-50 px-2.5 py-1 rounded-full uppercase tracking-wider">Soru</span>
+            <h3 id="quiz-question-word" class="text-2xl md:text-3xl font-bold leading-relaxed text-slate-900 font-arabic">...</h3>
+            <p class="text-xs text-slate-400">Yukarıdaki ifadenin doğru karşılığı hangisidir?</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-choices-container"></div>
+          <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+            <button onclick="restartQuiz()" class="px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl text-sm font-medium transition-all">
+              <i class="fa-solid fa-arrow-rotate-left mr-1.5"></i> Testi Yenile
+            </button>
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition-all shadow-md shadow-indigo-100">
+              Sıradaki Soru <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOD 3: MATCHING VIEW -->
+      <div id="matching-view" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="font-bold text-slate-900">Kelime Eşleştirme Oyunu</h3>
+              <p class="text-xs text-slate-500">Aynı anlama gelen Arapça ve Türkçe kelimeleri birbiriyle eşleştirin.</p>
+            </div>
+            <button onclick="initMatchingGame()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold tracking-wide transition-all shadow-md shadow-indigo-100 whitespace-nowrap self-start">
+              <i class="fa-solid fa-shuffle mr-1.5"></i> Yeni Oyun Başlat
+            </button>
+          </div>
+          <div id="matching-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4 min-h-[300px]"></div>
+          <div id="matching-win-screen" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+            <i class="fa-solid fa-trophy text-emerald-500 text-4xl mb-3"></i>
+            <h4 class="font-bold text-emerald-950 text-lg">Tebrikler, Hepsini Eşleştirdiniz!</h4>
+            <p class="text-xs text-emerald-700 mt-1">Harika bir eşleştirme performansı çıkardınız.</p>
+            <button onclick="initMatchingGame()" class="mt-4 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-medium transition-all shadow-sm">
+              Tekrar Oyna
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOD 4: GRAMMAR VIEW -->
+      <div id="grammar-view" class="hidden grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Sidebar Navigation (Test seçeneği kaldırıldı) -->
+        <div class="md:col-span-1 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-row md:flex-col overflow-x-auto md:overflow-y-auto gap-1.5 md:max-h-[680px] shrink-0">
+          <button onclick="showGrammarTopic('zamirler')" id="g-topic-zamirler" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-indigo-50 text-indigo-700 whitespace-nowrap">1. Münfasıl Zamirler (14 Sığa)</button>
+          <button onclick="showGrammarTopic('iyelik')" id="g-topic-iyelik" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">2. İyelik Zamirleri (14 Sığa)</button>
+          <button onclick="showGrammarTopic('mazi')" id="g-topic-mazi" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">3. Mazi Fiil & Parmak Çekimi</button>
+          <button onclick="showGrammarTopic('muzari')" id="g-topic-muzari" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">4. Muzari Fiil & Parmak Çekimi</button>
+          <button onclick="showGrammarTopic('isaret')" id="g-topic-isaret" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">5. İşaret Zamirleri (Eksiksiz)</button>
+          <button onclick="showGrammarTopic('isim_tam')" id="g-topic-isim_tam" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">6. İsim Tamlaması & İkiller</button>
+          <button onclick="showGrammarTopic('sifat_tam')" id="g-topic-sifat_tam" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">7. Sıfat Tamlaması & Çoğullar</button>
+          <button onclick="showGrammarTopic('sayilar')" id="g-topic-sayilar" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">8. Sayılar ve Temyizi (1-1000)</button>
+          <button onclick="showGrammarTopic('saatler')" id="g-topic-saatler" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">9. Saatlerin Tam Çekimi</button>
+          <button onclick="showGrammarTopic('nisbe')" id="g-topic-nisbe" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">10. Nisbe (Aidiyet) Çekimleri</button>
+          <button onclick="showGrammarTopic('harf_cer')" id="g-topic-harf_cer" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap">11. Harf-i Cerler (14 Zamir)</button>
+          <button onclick="showGrammarTopic('fiiller50')" id="g-topic-fiiller50" class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap border border-indigo-100 bg-indigo-50/25"><i class="fa-solid fa-list-ol mr-1"></i> 50 Günlük Temel Fiil</button>
+        </div>
+
+        <!-- Grammar Content Container -->
+        <div class="md:col-span-3 bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm" id="grammar-content-area">
+          <!-- Dinamik içerik alanı -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>© 2025 Arapça Kelime Ezber & Dil Bilgisi Platformu.</p>
+      <p class="flex items-center gap-1.5">
+        <span>Geliştirici Dostu Öğrenim Arabirimi</span>
+        <i class="fa-solid fa-circle text-[4px] text-slate-300"></i>
+        <a href="https://github.com" target="_blank" class="hover:text-indigo-600 transition-colors">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- DATABASE AND GRAMMAR IMPLEMENTATION -->
+  <script>
+    const database = {
+      "uniteler": [
+        {
+          "unite_no": 1,
+          "unite_adi": "Kişisel Bilgiler, Eğitim ve Hobiler",
+          "sayfa_no": [23, 112],
+          "icerik": {
+            "isimler": [
+              { "arapca": "هواية / هوايات", "turkce": "Hobi / Hobiler" },
+              { "arapca": "السكن", "turkce": "Barınma / Konut" },
+              { "arapca": "لغة / لغات", "turkce": "Dil / Diller" },
+              { "arapca": "جملة", "turkce": "Cümle" },
+              { "arapca": "سؤال / أسئلة", "turkce": "Soru / Sorular" },
+              { "arapca": "الابتدائية", "turkce": "İlkokul" },
+              { "arapca": "الإعدادية", "turkce": "Ortaokul" },
+              { "arapca": "الثانوية", "turkce": "Lise" },
+              { "arapca": "الخط", "turkce": "Yazı / Hat sanatı" },
+              { "arapca": "مهمة", "turkce": "Görev / Misyon" },
+              { "arapca": "ولد / أولاد", "turkce": "Erkek çocuk / Çocuklar" },
+              { "arapca": "التصوير", "turkce": "Fotoğrafçılık" },
+              { "arapca": "الرسم", "turkce": "Resim" },
+              { "arapca": "السباحة", "turkce": "Yüzme" },
+              { "arapca": "القراءة", "turkce": "Okuma" }
+            ],
+            "fiiller": [
+              { "arapca": "يَحْتَاجُ إِلَى", "turkce": "İhtiyaç duyuyor" },
+              { "arapca": "يَعْرِفُ", "turkce": "Biliyor / Tanıyor" },
+              { "arapca": "يَتَعَلَّمُ", "turkce": "Öğreniyor" },
+              { "arapca": "يُفَضِّلُ", "turkce": "Tercih ediyor" },
+              { "arapca": "يَبْحَثُ عَنْ", "turkce": "Arıyor / Araştırıyor" },
+              { "arapca": "يُرِيدُ أَنْ", "turkce": "İstiyor" }
+            ],
+            "sifatlar_ve_zarflar": [
+              { "arapca": "مفيد", "turkce": "Faydalı" },
+              { "arapca": "بعض", "turkce": "Bazı / Biraz" },
+              { "arapca": "جميل", "turkce": "Güzel" }
+            ],
+            "kaliplar": [
+              { "arapca": "يجب أن", "turkce": "Gerekir / -malı, -meli" },
+              { "arapca": "ليس عندي", "turkce": "Bende yok" },
+              { "arapca": "بشكل جيد", "turkce": "İyi bir şekilde" },
+              { "arapca": "بسرعة", "turkce": "Hızlıca" },
+              { "arapca": "أفضل اللحم على...", "turkce": "Eti ...'ye tercih ederim" }
+            ]
+          }
+        },
+        {
+          "unite_no": 2,
+          "unite_adi": "Aile, Akrabalar ve Belgeler",
+          "sayfa_no": [13, 14, 15, 16],
+          "icerik": {
+            "isimler": [
+              { "arapca": "والد / والدة", "turkce": "Baba / Anne" },
+              { "arapca": "ابن / أبناء", "turkce": "Erkek evlat / Oğullar" },
+              { "arapca": "ابنة / بنات", "turkce": "Kız evlat / Kızlar" },
+              { "arapca": "عم / أعمام", "turkce": "Amca / Amcalar" },
+              { "arapca": "عمة / عمat", "turkce": "Hala / Halalar" },
+              { "arapca": "خال / أخوال", "turkce": "Dayı / Dayılar" },
+              { "arapca": "خالة / خالات", "turkce": "Teyze / Teyzeler" },
+              { "arapca": "حفيد / أحفاد", "turkce": "Erkek torun / Torunlar" },
+              { "arapca": "حفيدة / حفيدات", "turkce": "Kız torun / Kız torunlar" },
+              { "arapca": "أخ / إخوة", "turkce": "Erkek kardeş / Erkek kardeşler" },
+              { "arapca": "أخت / أخوات", "turkce": "Kız kardeş / Kız kardeşler" },
+              { "arapca": "جد / جدة", "turkce": "Dede / Büyükanne (Anneanne-Babaanne)" },
+              { "arapca": "زوج / زوجة", "turkce": "Eş (Koca) / Eş (Karı)" },
+              { "arapca": "قريب / أقرباء", "turkce": "Akraba / Akrabalar" },
+              { "arapca": "صورة / صور", "turkce": "Fotoğraf / Fotoğraflar" },
+              { "arapca": "جواز السفر / جوازات السفر", "turkce": "Pasaport / Pasaportlar" },
+              { "arapca": "نسخة / نسخ", "turkce": "Kopya / Kopyalar (Nüsha)" },
+              { "arapca": "تاجر / تجار", "turkce": "Tüccar / Tüccarlar (Esnaf)" },
+              { "arapca": "سفير", "turkce": "Büyükelçi / Elçi" }
+            ],
+            "fiiller": [
+              { "arapca": "يَعِيشُ فِي", "turkce": "Yaşıyor" },
+              { "arapca": "يَسْكُنُ فِي", "turkce": "İkamet ediyor" }
+            ],
+            "sifatlar_ve_kaliplar": [
+              { "arapca": "كامل", "turkce": "Tam / Eksiksiz" },
+              { "arapca": "مطلوب", "turkce": "İstenen / Aranan" },
+              { "arapca": "مسرور", "turkce": "Memnun / Sevinçli" },
+              { "arapca": "كلهم", "turkce": "Onların hepsi" },
+              { "arapca": "دون = بلا", "turkce": "-sız / -siz / Olmadan" }
+            ]
+          }
+        },
+        {
+          "unite_no": 3,
+          "unite_adi": "Üniversite ve Akademik Bölümler",
+          "sayfa_no": [13, 17],
+          "icerik": {
+            "isimler": [
+              { "arapca": "الحقوق", "turkce": "Hukuk" },
+              { "arapca": "التاريخ", "turkce": "Tarih" },
+              { "arapca": "الطب", "turkce": "Tıp" },
+              { "arapca": "علم الاجتماع", "turkce": "Sosyoloji" },
+              { "arapca": "التربية والتعليم", "turkce": "Eğitim Bilimleri / Öğretim" },
+              { "arapca": "الأدب", "turkce": "Edebiyat" },
+              { "arapca": "الجغرافيا", "turkce": "Coğrafya" },
+              { "arapca": "الهندسة", "turkce": "Mühendislik" },
+              { "arapca": "الاقتصاد", "turkce": "İktisat" },
+              { "arapca": "علم النفس", "turkce": "Psikoloji" },
+              { "arapca": "الشريعة الإسلامية", "turkce": "İslam Hukuku / İlahiyat" },
+              { "arapca": "الرياضيات", "turkce": "Matematik" },
+              { "arapca": "الفلسفة", "turkce": "Felsefe" },
+              { "arapca": "الإrşad النفسي", "turkce": "Psikolojik Danışmanlık" },
+              { "arapca": "قسم / أقسام", "turkce": "Bölüm / Bölümler" },
+              { "arapca": "مركز / مراكز", "turkce": "Merkez / Merkezler" },
+              { "arapca": "جنسية", "turkce": "Milliyet / Vatandaşlık" },
+              { "arapca": "محادثة", "turkce": "Konuşma / Pratik" },
+              { "arapca": "مستوى", "turkce": "Seviye" },
+              { "arapca": "اختصاص", "turkce": "Uzmanlık alanı" },
+              { "arapca": "نشاط", "turkce": "Etkinlik / Aktivite" }
+            ],
+            "fiiller": [
+              { "arapca": "يَدْرُسُ", "turkce": "Okuyor / Eğitim görüyor" },
+              { "arapca": "يَصِلُ إِلَى", "turkce": "Ulaşıyor" }
+            ],
+            "sifatlar": [
+              { "arapca": "نشيط", "turkce": "Aktif / Çalışkan" },
+              { "arapca": "مناسب", "turkce": "Uygun" },
+              { "arapca": "ممتع", "turkce": "Eğlenceli" },
+              { "arapca": "مريح", "turkce": "Rahat" }
+            ]
+          }
+        },
+        {
+          "unite_no": 4,
+          "unite_adi": "İş Hayatı, Meslekler ve İlanlar",
+          "sayfa_no": [38],
+          "icerik": {
+            "isimler": [
+              { "arapca": "مهنة / مهن", "turkce": "Meslek / Meslekler" },
+              { "arapca": "دوام كامل", "turkce": "Tam zamanlı" },
+              { "arapca": "دوام جزئي", "turkce": "Yarı zamanlı / Part-time" },
+              { "arapca": "مرضى", "turkce": "Hastalar" },
+              { "arapca": "ممرض / ممرضة", "turkce": "Hemşire" },
+              { "arapca": "عامل بناء", "turkce": "İnşaat işçisi" },
+              { "arapca": "خبرة", "turkce": "Deneyim / Tecrübe" },
+              { "arapca": "راتب", "turkce": "Maaş" },
+              { "arapca": "طباخ", "turkce": "Aşçı" },
+              { "arapca": "سكرتير / سكرتيرة", "turkce": "Sekreter" },
+              { "arapca": "مستشفى", "turkce": "Hastane" },
+              { "arapca": "شركة", "turkce": "Şirket" },
+              { "arapca": "نادل", "turkce": "Garson" },
+              { "arapca": "عطلة", "turkce": "Tatil" },
+              { "arapca": "مترجم", "turkce": "Tercüman" },
+              { "arapca": "طبيب", "turkce": "Doktor" },
+              { "arapca": "مهندس", "turkce": "Mühendis" },
+              { "arapca": "صيدلاني", "turkce": "Eczacı" },
+              { "arapca": "محامٍ", "turkce": "Avukat" },
+              { "arapca": "طيار", "turkce": "Pilot" },
+              { "arapca": "محاسب", "turkce": "Muhasebeci" }
+            ],
+            "fiiller": [
+              { "arapca": "يَحْتَاجُ إِلَى", "turkce": "İhtiyaç duyuyor" },
+              { "arapca": "يَبْحَثُ عَنْ", "turkce": "Arıyor" },
+              { "arapca": "يَعْمَلُ", "turkce": "Çalışıyor" }
+            ],
+            "sifatlar_ve_zarflar": [
+              { "arapca": "طويل", "turkce": "Uzun" },
+              { "arapca": "قصير", "turkce": "Kısa" },
+              { "arapca": "ماher", "turkce": "Usta / Becerikli" },
+              { "arapca": "على الأقل", "turkce": "En azından" }
+            ]
+          }
+        },
+        {
+          "unite_no": 5,
+          "unite_adi": "Zaman Sıklık Zarfları ve Rutin Aktiviteler",
+          "sayfa_no": [53, 85, 86],
+          "icerik": {
+            "sıklık_dereceleri": [
+              { "arapca": "دائماً", "turkce": "Daima / Her zaman (%100)" },
+              { "arapca": "غالباً", "turkce": "Çoğunlukla (%80)" },
+              { "arapca": "عادةً", "turkce": "Genellikle (%70)" },
+              { "arapca": "أحياناً", "turkce": "Bazen (%50)" },
+              { "arapca": "نادراً", "turkce": "Nadiren (%10)" },
+              { "arapca": "أبداً", "turkce": "Asla / Hiçbir zaman (%0)" }
+            ],
+            "zaman_zarfları": [
+              { "arapca": "يومياً = كل يوم", "turkce": "Günlük / Her gün" },
+              { "arapca": "أسبوعياً = كل أسبوع", "turkce": "Haftalık / Her hafta" },
+              { "arapca": "شهriyen = kl sehir", "turkce": "Aylık / Her ay" },
+              { "arapca": "سنوياً = كل سنة", "turkce": "Yıllık / Her yıl" },
+              { "arapca": "تقريباً", "turkce": "Yaklaşık olarak" },
+              { "arapca": "فقط", "turkce": "Sadece" },
+              { "arapca": "معاً", "turkce": "Birlikte" },
+              { "arapca": "من جديد", "turkce": "Yeniden / Baştan" }
+            ],
+            "isimler": [
+              { "arapca": "مقهى", "turkce": "Kafe" },
+              { "arapca": "أغنية / أغاني", "turkce": "Şarkı / Şarkılar" },
+              { "arapca": "مقال / مقالات", "turkce": "Makale / Makaleler" },
+              { "arapca": "لعبة / ألعاب", "turkce": "Oyun / Oyunlar" },
+              { "arapca": "زبون / زبائن", "turkce": "Müşteri / Müşteriler" },
+              { "arapca": "نصيحة / نصائح", "turkce": "Tavsiye / Tavsiyeler" },
+              { "arapca": "مرة / مرات", "turkce": "Kez / Kezler (Defalar)" }
+            ],
+            "fiiller": [
+              { "arapca": "يُشَاهِدُ", "turkce": "İzliyor / Seyrediyor" },
+              { "arapca": "يَأْخُذُ", "turkce": "Alıyor" },
+              { "arapca": "يُعْطِي", "turkce": "Veriyor" },
+              { "arapca": "يَخْرُجُ مِنْ", "turkce": "Çıkıyor" },
+              { "arapca": "يَدْخُلُ إِلَى", "turkce": "Giriyor" },
+              { "arapca": "يَرْجِعُ", "turkce": "Dönüyor" },
+              { "arapca": "يَذْهَبُ إِلَى", "turkce": "Gidiyor" },
+              { "arapca": "يُسَاعِدُ", "turkce": "Yardım ediyor" },
+              { "arapca": "يَسْتَمِعُ إِلَى", "turkce": "Dinliyor" },
+              { "arapca": "يَتَحَدَّثُ مَعَ / عَنْ", "turkce": "Konuşuyor" },
+              { "arapca": "يَلْعَبُ بِـ", "turkce": "Oyunu oynuyor" },
+              { "arapca": "يَقْضِي", "turkce": "Vakit geçiriyor" }
+            ],
+            "sifatlar": [
+              { "arapca": "هادئ", "turkce": "Sakin" },
+              { "arapca": "مريح", "turkce": "Rahat" }
+            ]
+          }
+        },
+        {
+          "unite_no": 6,
+          "unite_adi": "Günlük Rutinler ve Hayat Akışı",
+          "sayfa_no": [85, 86],
+          "icerik": {
+            "görsel_akış_fiilleri": [
+              { "arapca": "يَسْتَيْقِظُ / يَصْحُو", "turkce": "Uyanıyor" },
+              { "arapca": "يَنْهَضُ", "turkce": "Kalkıyor (Yataktan)" },
+              { "arapca": "يَغْسِلُ", "turkce": "Yıkıyor (Yüzünü/Elini)" },
+              { "arapca": "يَتَوَضَّأُ", "turkce": "Abdest alıyor" },
+              { "arapca": "يُنَظِّفُ", "turkce": "Temizliyor (Dişlerini)" },
+              { "arapca": "يُصَلِّي", "turkce": "Namaz kılıyor" },
+              { "arapca": "يَسْتَحِمُّ", "turkce": "Banyo yapıyor" },
+              { "arapca": "يَرْجِعُ", "turkce": "Dönüyor (Eve)" },
+              { "arapca": "يَلْبَسُ", "turkce": "Giyiniyor" },
+              { "arapca": "يَقْرَأُ", "turkce": "Okuyor" },
+              { "arapca": "يَتَنَاوَلُ", "turkce": "Yemek yiyor / Kahvaltı yapıyor" },
+              { "arapca": "يَحْضُرُ", "turkce": "Derse katılıyor" },
+              { "arapca": "يَسْتَرِيحُ", "turkce": "Dinleniyor" },
+              { "arapca": "يَعْمَلُ", "turkce": "Çalışıyor" },
+              { "arapca": "يَذْهَبُ إِلَى", "turkce": "Gidiyor" },
+              { "arapca": "يَشْرَبُ", "turkce": "İçiyor" },
+              { "arapca": "يُشَاهِدُ", "turkce": "İzliyor" },
+              { "arapca": "يَدْرُسُ", "turkce": "Ders çalışıyor" },
+              { "arapca": "يَرْكَبُ", "turkce": "Otobüse/Arabaya biniyor" },
+              { "arapca": "يَنْتَظِرُ", "turkce": "Bekliyor" },
+              { "arapca": "يَتَكَلَّمُ", "turkce": "Konuşuyor" },
+              { "arapca": "يَجْلِسُ عَلَى", "turkce": "Oturuyor" },
+              { "arapca": "يَنْزِلُ مِنْ", "turkce": "İniyor" },
+              { "arapca": "يَنَامُ", "turkce": "Uyuyor" },
+              { "arapca": "يَدْخُلُ إِلَى", "turkce": "Giriyor" },
+              { "arapca": "يَخْرُجُ مِنْ", "turkce": "Çıkıyor" },
+              { "arapca": "يَلْعَبُ", "turkce": "Oynuyor" },
+              { "arapca": "يَصِلُ إِلَى", "turkce": "Varıyor / Ulaşıyor" }
+            ]
+          }
+        },
+        {
+          "unite_no": 7,
+          "unite_adi": "Yemekler, Malzemeler ve Lokantada Sipariş",
+          "sayfa_no": [91, 103, 112],
+          "icerik": {
+            "isimler": [
+              { "arapca": "خضار", "turkce": "Sebze" },
+              { "arapca": "زيت", "turkce": "Yağ" },
+              { "arapca": "بهارات", "turkce": "Baharat" },
+              { "arapca": "ثوم", "turkce": "Sarımsak" },
+              { "arapca": "ملح", "turkce": "Tuz" },
+              { "arapca": "نعناع", "turkce": "Nane" },
+              { "arapca": "وعاء", "turkce": "Kap / Kase" },
+              { "arapca": "سلطة", "turkce": "Salata" },
+              { "arapca": "سمك", "turkce": "Balık" },
+              { "arapca": "طماطم", "turkce": "Domates" },
+              { "arapca": "بصل", "turkce": "Soğan" },
+              { "arapca": "قطعة / قطع", "turkce": "Parça / Dilimler" },
+              { "arapca": "لبن", "turkce": "Yoğurt / Ayran" },
+              { "arapca": "نوع / أنواع", "turkce": "Çeşit / Çeşitler" },
+              { "arapca": "خيار", "turkce": "Salatalık" },
+              { "arapca": "خس", "turkce": "Marul" },
+              { "arapca": "فرن", "turkce": "Fırın" },
+              { "arapca": "مائدة", "turkce": "Sofra / Masa" },
+              { "arapca": "أrz", "turkce": "Pirinç" },
+              { "arapca": "دجاج", "turkce": "Tavuk" },
+              { "arapca": "بقدونس", "turkce": "Maydanoz" },
+              { "arapca": "خل", "turkce": "Sirke" },
+              { "arapca": "زيتون", "turkce": "Zeytin" },
+              { "arapca": "خبز", "turkce": "Ekmek" },
+              { "arapca": "طعم", "turkce": "Tat / Lezzet" },
+              { "arapca": "ملعقة", "turkce": "Kaşık" },
+              { "arapca": "لحم", "turkce": "Et" },
+              { "arapca": "مقبلات", "turkce": "Mezeler" },
+              { "arapca": "مكسرات", "turkce": "Kuruyemiş" },
+              { "arapca": "باذنجان", "turkce": "Patlıcan" },
+              { "arapca": "فستق", "turkce": "Fıstık" },
+              { "arapca": "سмаق", "turkce": "Sumak" },
+              { "arapca": "طاقة", "turkce": "Enerji" },
+              { "arapca": "طحينة", "turkce": "Tahin" },
+              { "arapca": "صلصة", "turkce": "Sos" },
+              { "arapca": "مخلل", "turkce": "Turşu" },
+              { "arapca": "قطر", "turkce": "Şerbet" },
+              { "arapca": "الحساب", "turkce": "Hesap" },
+              { "arapca": "حجز", "turkce": "Rezervasyon" }
+            ],
+            "fiiller": [
+              { "arapca": "يَقْطَعُ", "turkce": "Kesiyor / Dilimliyor" },
+              { "arapca": "يُحَضِّرُ", "turkce": "Hazırlıyor" },
+              { "arapca": "يَغْسِلُ", "turkce": "Yıkıyor" },
+              { "arapca": "يَضَعُ فِي", "turkce": "İçine koyuyor" },
+              { "arapca": "يَطْبُخُ", "turkce": "Pişiriyor" },
+              { "arapca": "يُقَدِّمُ", "turkce": "Sunuyor / İkram ediyor" },
+              { "arapca": "يُضِيفُ إِلَى", "turkce": "Ekleme yapıyor" },
+              { "arapca": "يَنْضَجُ", "turkce": "Pişiyor / Olgunlaşıyor" },
+              { "arapca": "يَخْلِطُ", "turkce": "Karıştırıyor" },
+              { "arapca": "يَطْلُبُ", "turkce": "Sipariş veriyor / İstiyor" },
+              { "arapca": "يَظُنُّ", "turkce": "Sanıyor / Tahmin ediyor" },
+              { "arapca": "يَشْوِي", "turkce": "Izgara yapıyor / Közlüyor" },
+              { "arapca": "يَحْجِزُ", "turkce": "Rezervasyon yapıyor" }
+            ],
+            "sifatlar": [
+              { "arapca": "مشوي", "turkce": "Izgara" },
+              { "arapca": "مسلوق", "turkce": "Haşlanmış" },
+              { "arapca": "صحي", "turkce": "Sağlıklı" },
+              { "arapca": "شبعان", "turkce": "Tok" },
+              { "arapca": "جائع", "turkce": "Aç" },
+              { "arapca": "مقلي", "turkce": "Kızarmış" },
+              { "arapca": "خفيف", "turkce": "Hafif" },
+              { "arapca": "طازج", "turkce": "Taze" },
+              { "arapca": "مُفلفل", "turkce": "Baharatlı" },
+              { "arapca": "حارّ", "turkce": "Acı" }
+            ],
+            "kaliplar": [
+              { "arapca": "الطبق الرئيسي", "turkce": "Ana yemek" },
+              { "arapca": "قائمة الطعام", "turkce": "Menü" },
+              { "arapca": "على النار", "turkce": "Ateşin üzerinde" },
+              { "arapca": "يعطيك العافية", "turkce": "Kolay gelsin" },
+              { "arapca": "الله يعافيك", "turkce": "Allah sana da sağlık versin" },
+              { "arapca": "لو سمحت", "turkce": "Lütfen" },
+              { "arapca": "الاسم الكريم؟", "turkce": "İsminiz nedir? (Nazikçe)" },
+              { "arapca": "حضرتك", "turkce": "Zat-ı aliniz / Siz" },
+              { "arapca": "أستاذ", "turkce": "Hoca / Efendi" },
+              { "arapca": "بعد إذنك", "turkce": "İzninizle" },
+              { "arapca": "الكثير من", "turkce": "Pek çok" },
+              { "arapca": "القليل من", "turkce": "Az miktarda" },
+              { "arapca": "وجبات سريعة", "turkce": "Hızlı yemek / Fast-food" }
+            ]
+          }
+        },
+        {
+          "unite_no": 8,
+          "unite_adi": "Ev Tanıtımı, Eşyalar ve Bölümler",
+          "sayfa_no": [118, 144],
+          "icerik": {
+            "isimler": [
+              { "arapca": "مطبخ", "turkce": "Mutfak" },
+              { "arapca": "منظر", "turkce": "Manzara" },
+              { "arapca": "ثلاجة", "turkce": "Buzdolabı" },
+              { "arapca": "فرن", "turkce": "Fırın" },
+              { "arapca": "إيجار", "turkce": "Kira" },
+              { "arapca": "سجادة", "turkce": "Halı" },
+              { "arapca": "طفولة", "turkce": "Çocukluk" },
+              { "arapca": "شقة", "turkce": "Apartman dairesi" },
+              { "arapca": "مذكرات", "turkce": "Günlük / Hatırat" },
+              { "arapca": "لوحة", "turkce": "Tablo / Resim" },
+              { "arapca": "جار / جيران", "turkce": "Komşu / Komşular" },
+              { "arapca": "خزانة / خزائن", "turkce": "Dolap / Dolaplar" },
+              { "arapca": "نافذة / نوافذ", "turkce": "Pencere / Pencereler" },
+              { "arapca": "ستارة / ستائر", "turkce": "Perde / Perdeler" },
+              { "arapca": "أريكة / أرائك", "turkce": "Koltuk / Koltuklar" },
+              { "arapca": "جدار / جدران", "turkce": "Duvar / Duvarlar" },
+              { "arapca": "سرير / أسرة", "turkce": "Yatak / Yataklar" },
+              { "arapca": "غرفة / غرف", "turkce": "Oda / Odalar" },
+              { "arapca": "حيّ", "turkce": "Mahalle" },
+              { "arapca": "السطح", "turkce": "Çatı / Teras" },
+              { "arapca": "حمام", "turkce": "Banyo" },
+              { "arapca": "مصباح", "turkce": "Lamba / Işık" },
+              { "arapca": "مصعد", "turkce": "Asansör" },
+              { "arapca": "درج", "turkce": "Merdiven" },
+              { "arapca": "علبة الكبريت", "turkce": "Kibrit kutusu" },
+              { "arapca": "غرفة الضيوف", "turkce": "Misafir odası" },
+              { "arapca": "غرفة النوم", "turkce": "Yatak odası" },
+              { "arapca": "غرفة المعيشة / الجلوس", "turkce": "Oturma odası" }
+            ],
+            "sifatlar": [
+              { "arapca": "واسع", "turkce": "Geniş" },
+              { "arapca": "ضيق", "turkce": "Dar" },
+              { "arapca": "مرتفع", "turkce": "Yüksek" },
+              { "arapca": "منخفض", "turkce": "Alçak" },
+              { "arapca": "هadئ", "turkce": "Sakin" },
+              { "arapca": "مزعج", "turkce": "Gürültülü / Rahatsız edici" },
+              { "arapca": "مفروش", "turkce": "Eşyalı / Döşeli" },
+              { "arapca": "ملونة", "turkce": "Renkli" },
+              { "arapca": "مشمس", "turkce": "Güneşli" },
+              { "arapca": "سيء", "turkce": "Kötü" },
+              { "arapca": "أسوأ", "turkce": "Daha kötü" },
+              { "arapca": "الأسوأ", "turkce": "En kötü" }
+            ],
+            "kaliplar": [
+              { "arapca": "مطلة على", "turkce": "Bakıyor / Manzaralı" },
+              { "arapca": "كم أشتاق إليها", "turkce": "Ona ne kadar da özlem duyuyorum" },
+              { "arapca": "راحة النفسية", "turkce": "Ruhsal huzur / Rahatlık" },
+              { "arapca": "وحدي", "turkce": "Tek başıma" },
+              { "arapca": "الطابق الأرضi", "turkce": "Zemin kat" },
+              { "arapca": "تحت ≠ فوق", "turkce": "Altında ≠ Üstünde" },
+              { "arapca": "بيع ≠ شراء", "turkce": "Satış ≠ Satın alma" }
+            ]
+          }
+        }
+      ]
+    };
+
+    // --- EN ÇOK KULLANILAN GÜNLÜK 50 FİİL VERİTABANI ---
+    const verbs50Database = [
+      { mazi: "ذَهَبَ", muzari: "يَذْهَبُ", masdar: "ذَهَابٌ", tr: "Gitmek" },
+      { mazi: "رَجَعَ", muzari: "يَرْجِعُ", masdar: "رُجُوعٌ", tr: "Dönmek" },
+      { mazi: "خَرَجَ", muzari: "يَخْرُجُ", masdar: "خُرُوجٌ", tr: "Çıkmak" },
+      { mazi: "دَخَلَ", muzari: "يَدْخُلُ", masdar: "دُخُولٌ", tr: "Girmek" },
+      { mazi: "كَتَبَ", muzari: "يَكْتُبُ", masdar: "كِتَابَةٌ", tr: "Yazmak" },
+      { mazi: "قَرَأَ", muzari: "يَقْرَأُ", masdar: "قِرَاءَةٌ", tr: "Okumak" },
+      { mazi: "جَلَسَ", muzari: "يَجْلِسُ", masdar: "جُلُوسٌ", tr: "Oturmak" },
+      { mazi: "قَامَ", muzari: "يَقُومُ", masdar: "قِيَامٌ", tr: "Kalkmak / Ayakta durmak" },
+      { mazi: "أَكَلَ", muzari: "يَأْكُلُ", masdar: "أَكْلٌ", tr: "Yemek yemek" },
+      { mazi: "شَرِبَ", muzari: "يَشْرَبُ", masdar: "شُرْبٌ", tr: "İçmek" },
+      { mazi: "نَامَ", muzari: "يَنَامُ", masdar: "نَوْمٌ", tr: "Uyumak" },
+      { mazi: "سَمِعَ", muzari: "يَسْمَعُ", masdar: "سَمْعٌ", tr: "Duymak / Dinlemek" },
+      { mazi: "رَأَى", muzari: "يَرَى", masdar: "رُؤْيَةٌ", tr: "Görmek" },
+      { mazi: "عَمِلَ", muzari: "يَعْمَلُ", masdar: "عَمَلٌ", tr: "Çalışmak" },
+      { mazi: "فَعَلَ", muzari: "يَفْعَلُ", masdar: "فِعْلٌ", tr: "Yapmak" },
+      { mazi: "قَالَ", muzari: "يَقُولُ", masdar: "قَوْلٌ", tr: "Söylemek / Demek" },
+      { mazi: "سَأَلَ", muzari: "يَسْأَلُ", masdar: "سُؤَالٌ", tr: "Sormak" },
+      { mazi: "طَلَبَ", muzari: "يَطْلُبُ", masdar: "طَلَبٌ", tr: "İstemek / Sipariş etmek" },
+      { mazi: "عَرَفَ", muzari: "يَعْرِفُ", masdar: "مَعْرِفَةٌ", tr: "Bilmek / Tanımak" },
+      { mazi: "فَهِمَ", muzari: "يَفْهَمُ", masdar: "فَهْمٌ", tr: "Anlamak" },
+      { mazi: "دَرَسَ", muzari: "يَدْرُسُ", masdar: "دِرَاسَةٌ", tr: "Ders çalışmak" },
+      { mazi: "تَعَلَّمَ", muzari: "يَتَعَلَّمُ", masdar: "تَعَلُّمٌ", tr: "Öğrenmek" },
+      { mazi: "عَلَّمَ", muzari: "يُعَلِّمُ", masdar: "تَعْلِيمٌ", tr: "Öğretmek" },
+      { mazi: "سَافَرَ", muzari: "يُسَافِرُ", masdar: "سَفَرٌ", tr: "Yolculuk yapmak" },
+      { mazi: "رَكِبَ", muzari: "يَرْكَبُ", masdar: "رُكُوبٌ", tr: "Binmek" },
+      { mazi: "نَزلَ", muzari: "يَنْزِلُ", masdar: "نُزُولٌ", tr: "İnmek" },
+      { mazi: "وَصَلَ", muzari: "يَصِلُ", masdar: "وُصُولٌ", tr: "Ulaşmak / Varmak" },
+      { mazi: "بَدَأَ", muzari: "يَبْدَأُ", masdar: "بَدْءٌ", tr: "Başlamak" },
+      { mazi: "أَخَذَ", muzari: "يَأْخُذُ", masdar: "أَخْذٌ", tr: "Almak" },
+      { mazi: "أَعْطَى", muzari: "يُعْطِي", masdar: "إِعْطَاءٌ", tr: "Vermek" },
+      { mazi: "سَاعَدَ", muzari: "يُسَاعِدُ", masdar: "مُسَاعَدَةٌ", tr: "Yardım etmek" },
+      { mazi: "بَحَثَ عَنْ", muzari: "يَبْحَثُ عَنْ", masdar: "بَحْثٌ", tr: "Aramak / Araştırmak" },
+      { mazi: "وَجَدَ", muzari: "يَجِدُ", masdar: "وُجُودٌ", tr: "Bulmak" },
+      { mazi: "اِشْتَرَى", muzari: "يَشْتَرِي", masdar: "شِرَاءٌ", tr: "Satın almak" },
+      { mazi: "بَاعَ", muzari: "يَبِيعُ", masdar: "بَيْعٌ", tr: "Satmak" },
+      { mazi: "دَفَعَ", muzari: "يَدْفَعُ", masdar: "دَفْعٌ", tr: "Ödemek" },
+      { mazi: "طَبَخَ", muzari: "يَطْبُخُ", masdar: "طَبْخٌ", tr: "Pişirmek" },
+      { mazi: "غَسَلَ", muzari: "يَغْسِلُ", masdar: "غَسْلٌ", tr: "Yıkamak" },
+      { mazi: "نَظَّفَ", muzari: "يُنَظِّفُ", masdar: "تَنْظِيفٌ", tr: "Temizlemek" },
+      { mazi: "لَعِبَ", muzari: "يَلْعَبُ", masdar: "لَعِبٌ", tr: "Oynamak" },
+      { mazi: "شَاهَدَ", muzari: "يُشَاهِدُ", masdar: "مُشَاهَدَةٌ", tr: "İzlemek" },
+      { mazi: "اِسْتَمَعَ إِلَى", muzari: "يَسْتَمِعُ إِلَى", masdar: "اِسْتِمَاعٌ", tr: "Dinlemek" },
+      { mazi: "اِسْتَرَاحَ", muzari: "يَسْتَرِيحُ", masdar: "اِسْتِرَاحَةٌ", tr: "Dinlenmek" },
+      { mazi: "صَلَّى", muzari: "يُصَلِّي", masdar: "صَلَاةٌ", tr: "Namaz kılmak" },
+      { mazi: "اِنْتَظَرَ", muzari: "يَنْتَظِرُ", masdar: "اِنْتِظَارٌ", tr: "Beklemek" },
+      { mazi: "أَرَادَ", muzari: "يُرِيدُ", masdar: "إِرَادَةٌ", tr: "İstemek" },
+      { mazi: "فَضَّلَ", muzari: "يُفَضِّلُ", masdar: "تَفْضِيلٌ", tr: "Tercih etmek" },
+      { mazi: "اِحْتَاجَ إِلَى", muzari: "يَحْتَاجُ إِلَى", masdar: "اِحْتِيَاجٌ", tr: "İhtiyaç duymak" },
+      { mazi: "سَكَنَ", muzari: "يَسْكُنُ", masdar: "سُكْنَى", tr: "İkamet etmek / Yaşamak" },
+      { mazi: "حَجَزَ", muzari: "يَحْجِزُ", masdar: "حَجْZٌ", tr: "Rezervasyon yapmak" }
+    ];
+
+    // --- GRAMMAR DATABASE ---
+    const grammarDatabase = {
+      zamirler: {
+        title: "Kişi Zamirleri (اَلضَّمَائِرُ الْمُنْفَصِلَةُ) - 14 Sığa",
+        description: "Arapçada şahıs zamirleri, fiillere veya isimlere bitişmeyen, tek başına yazılabilen bağımsız yapılardır. Eril (Müzekker) ve Dişil (Müennes) olarak ayrılırlar.",
+        html: `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">Arapçada zamirler üç kategoride (Gâib, Muhâtab, Mütekellim) ve üç sayısal durumda (Tekil-Müfred, İkil-Tesniye, Çoğul-Cemi) çekimlenir. <strong>Arapçadaki 14 sığanın tamamı:</strong></p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-indigo-50 text-indigo-900 font-semibold border-b border-indigo-100">
+                    <th class="p-3">Grup (Sığa)</th>
+                    <th class="p-3">Tekil (Müfred)</th>
+                    <th class="p-3">İkil (Tesniye)</th>
+                    <th class="p-3">Çoğul (Cemi)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="p-3 font-semibold text-indigo-900 bg-slate-50/50">3. Şahıs Eril (Gâib)</td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هُوَ <span class="text-xs text-slate-400 font-sans block font-normal">O (Erkek)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هُمَا <span class="text-xs text-slate-400 font-sans block font-normal">O ikisi (Erkek)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هُمْ <span class="text-xs text-slate-400 font-sans block font-normal">Onlar (Erkek)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-indigo-900 bg-slate-50/50">3. Şahıs Dişil (Gâibe)</td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هِيَ <span class="text-xs text-slate-400 font-sans block font-normal">O (Kadın)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هُمَا <span class="text-xs text-slate-400 font-sans block font-normal">O ikisi (Kadın)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هُنَّ <span class="text-xs text-slate-400 font-sans block font-normal">Onlar (Kadın)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-indigo-900">2. Şahıs Eril (Muhâtab)</td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">أَنْتَ <span class="text-xs text-slate-400 font-sans block font-normal">Sen (Erkek)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">أَنْتُمَا <span class="text-xs text-slate-400 font-sans block font-normal">Siz ikiniz (Erkek)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">أَنْتُمْ <span class="text-xs text-slate-400 font-sans block font-normal">Sizler (Erkek)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-indigo-900">2. Şahıs Dişil (Muhâtabe)</td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">أَنْتِ <span class="text-xs text-slate-400 font-sans block font-normal">Sen (Kadın)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">أَنْتُمَا <span class="text-xs text-slate-400 font-sans block font-normal">Siz ikiniz (Kadın)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">أَنْتُنَّ <span class="text-xs text-slate-400 font-sans block font-normal">Sizler (Kadın)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-indigo-900 bg-slate-50/50">1. Şahıs (Mütekellim)</td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">أَنَا <span class="text-xs text-slate-400 font-sans block font-normal">Ben</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600 font-bold" colspan="2">نَحْنُ <span class="text-xs text-slate-400 font-sans block font-normal">İkimiz / Biz (Ortak)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      iyelik: {
+        title: "Bitişik İyelik Zamirleri (اَلضَّمَائِرُ الْمُتَّصِلَةُ) - 14 Sığa",
+        description: "İsimlerin sonuna bitişerek aitlik bildiren zamirlerdir. İsimlerle birleştiklerinde tamlama yapısı oluştururlar. 14 zamirin tamamının isim üzerindeki çekimi aşağıdadır.",
+        html: `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">Örnek olarak <strong class="font-arabic text-base text-slate-800">كِتَابٌ</strong> (Kitap) kelimesini 14 sığanın tamamında çekimleyelim:</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-indigo-50 text-indigo-900 font-semibold border-b border-indigo-100">
+                    <th class="p-3">Grup</th>
+                    <th class="p-3">Tekil (Müfred)</th>
+                    <th class="p-3">İkil (Tesniye)</th>
+                    <th class="p-3">Çoğul (Cemi)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="p-3 font-semibold">Müzekker Gâib (O)</td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُهُ <span class="text-xs text-slate-400 font-sans block">(Onun kitabı)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُهُمَا <span class="text-xs text-slate-400 font-sans block">(O ikisinin kitabı)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُهُمْ <span class="text-xs text-slate-400 font-sans block">(Onların kitabı)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Müennes Gâibe (O)</td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُهَا <span class="text-xs text-slate-400 font-sans block">(Onun kitabı)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُهُمَا <span class="text-xs text-slate-400 font-sans block">(O ikisinin kitabı)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُهُنَّ <span class="text-xs text-slate-400 font-sans block">(Onların kitabı)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Müzekker Muhâtab (Sen)</td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُكَ <span class="text-xs text-slate-400 font-sans block">(Senin kitabın)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُكُمَا <span class="text-xs text-slate-400 font-sans block">(Siz ikinizin kitabı)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُكُمْ <span class="text-xs text-slate-400 font-sans block">(Sizlerin kitabı)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Müennes Muhâtabe (Sen)</td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُكِ <span class="text-xs text-slate-400 font-sans block">(Senin kitabın)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُكُمَا <span class="text-xs text-slate-400 font-sans block">(Siz ikinizin kitabı)</span></td>
+                    <td class="p-3 font-arabic text-lg">كِتَابُكُنَّ <span class="text-xs text-slate-400 font-sans block">(Sizlerin kitabı)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Mütekellim (Ben/Biz)</td>
+                    <td class="p-3 font-arabic text-lg font-bold text-emerald-600">كِتَابِي <span class="text-xs text-slate-400 font-sans block">(Benim kitabım)</span></td>
+                    <td class="p-3 font-arabic text-lg font-bold text-emerald-600" colspan="2">كِتَابُنَا <span class="text-xs text-slate-400 font-sans block">(İkimizin / Bizim kitabımız)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      mazi: {
+        title: "Mazi Fiil Çekimi (اَلْفِعْلُ الْمَاضِي) - Beş Parmak Çekim Metodu",
+        description: "Arapçada geçmiş zaman eylemleri 14 sığada çekimlenir. Parmak çekim metoduyla, her parmağın boğumu bir sığayı (Müfred, Tesniye, Cemi) temsil eder.",
+        html: `
+          <div class="space-y-6">
+            <p class="text-sm text-slate-600 leading-relaxed">Aşağıda klasik Arapça eğitimindeki <strong>Beş Parmak Çekim Şeması</strong> görselleştirilmiştir. Boğumlar yukarıdan aşağıya doğru sırasıyla <strong>Tekil (Müfred), İkil (Tesniye) ve Çoğul (Cemi)</strong> sığaları temsil eder:</p>
+            
+            <!-- PARMAK ÇEKİM ŞEMASI -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 pt-2">
+              <!-- Serçe Parmak (Gâib) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">SERÇE PARMAĞI<br>(Eril Üçüncü Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبَ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبَا</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبُوا</strong></div>
+                </div>
+              </div>
+
+              <!-- Yüzük Parmak (Gâibe) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">YÜZÜK PARMAĞI<br>(Dişil Üçüncü Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبَتْ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبَتَا</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبْنَ</strong></div>
+                </div>
+              </div>
+
+              <!-- Orta Parmak (Muhâtab) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">ORTA PARMAK<br>(Eril İkinci Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبْتَ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبْتُمَا</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبْتُمْ</strong></div>
+                </div>
+              </div>
+
+              <!-- İşaret Parmağı (Muhâtabe) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">İŞARET PARMAĞI<br>(Dişil İkinci Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبْتِ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبْتُمَا</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-xl text-indigo-700">كَتَبْتُنَّ</strong></div>
+                </div>
+              </div>
+
+              <!-- Baş Parmak (Mütekellim) -->
+              <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center col-span-2 md:col-span-1 flex flex-col justify-between">
+                <span class="text-xs font-bold text-emerald-900 block mb-3 border-b border-emerald-100 pb-2">BAŞ PARMAK<br>(Birinci Şahıs - Ortak)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Ben)</span><strong class="font-arabic text-xl text-emerald-700">كَتَبْتُ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (İkimiz)</span><strong class="font-arabic text-xl text-emerald-700">كَتَبْنَا</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Bizler)</span><strong class="font-arabic text-xl text-emerald-700">كَتَبْنَا</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      muzari: {
+        title: "Muzari Fiil Çekimi (اَلْفِعْلُ الْمُضَارِعُ) - Beş Parmak Çekim Metodu",
+        description: "Şimdiki zaman, geniş zaman ve gelecek zaman bildiren fiil çekimidir. Muzari fiillerde de 14 sığanın tamamı parmak çekim metoduyla öğrenilir.",
+        html: `
+          <div class="space-y-6">
+            <p class="text-sm text-slate-600 leading-relaxed">Örnek fiilimiz <strong class="font-arabic text-base text-slate-800">يَكْتُبُ</strong> (Yazıyor/Yazar). Boğumlar yukarıdan aşağıya sırasıyla <strong>Tekil (Müfred), İkil (Tesniye) ve Çoğul (Cemi)</strong> sığaları temsil eder:</p>
+            
+            <!-- MUZARİ PARMAK GÖRSELİ -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 pt-2">
+              <!-- Serçe Parmak (Gâib) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">SERÇE PARMAĞI<br>(Eril Üçüncü Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-lg text-indigo-700">يَكْتُبُ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-lg text-indigo-700">يَكْتُبَانِ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-lg text-indigo-700">يَكْتُبُونَ</strong></div>
+                </div>
+              </div>
+
+              <!-- Yüzük Parmak (Gâibe) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">YÜZÜK PARMAĞI<br>(Dişil Üçüncü Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبُ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبَانِ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-lg text-indigo-700">يَكْتُبْنَ</strong></div>
+                </div>
+              </div>
+
+              <!-- Orta Parmak (Muhâtab) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">ORTA PARMAK<br>(Eril İkinci Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبُ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبَانِ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبُونَ</strong></div>
+                </div>
+              </div>
+
+              <!-- İşaret Parmağı (Muhâtabe) -->
+              <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center flex flex-col justify-between">
+                <span class="text-xs font-bold text-indigo-900 block mb-3 border-b border-indigo-100 pb-2">İŞARET PARMAĞI<br>(Dişil İkinci Şahıs)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Müfred)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبِينَ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (Tesniye)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبَانِ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Cemi)</span><strong class="font-arabic text-lg text-indigo-700">تَكْتُبْنَ</strong></div>
+                </div>
+              </div>
+
+              <!-- Baş Parmak (Mütekellim) -->
+              <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center col-span-2 md:col-span-1 flex flex-col justify-between">
+                <span class="text-xs font-bold text-emerald-950 block mb-3 border-b border-emerald-100 pb-2">BAŞ PARMAK<br>(Birinci Şahıs - Ortak)</span>
+                <div class="space-y-2">
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Tekil (Ben)</span><strong class="font-arabic text-lg text-emerald-700">أَكْتُبُ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">İkil (İkimiz)</span><strong class="font-arabic text-lg text-emerald-700">نَكْتُبُ</strong></div>
+                  <div class="bg-white p-2.5 rounded-xl"><span class="text-[10px] text-slate-400 block font-sans">Çoğul (Bizler)</span><strong class="font-arabic text-lg text-emerald-700">نَكْتُبُ</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      isaret: {
+        title: "İşaret Zamirleri (أَسْمَاءُ الْإِشَارَةِ) - Tüm Yapılar",
+        description: "Arapçada nesneleri veya şahısları işaret etmek için kullanılır. Yakın, uzak ve mekan/yer bildiren tüm zamirler ikillerle birlikte tam liste halindedir.",
+        html: `
+          <div class="space-y-5">
+            <div>
+              <h4 class="font-bold text-indigo-900 text-sm mb-2"><i class="fa-solid fa-arrow-right text-xs"></i> 1. Yakundaki Nesne/Kişiler İçin (Bu / Bunlar)</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-indigo-50 text-indigo-900 font-semibold border-b border-indigo-100">
+                      <th class="p-3">Sayı</th>
+                      <th class="p-3">Müzekker (Eril)</th>
+                      <th class="p-3">Müennes (Dişil)</th>
+                      <th class="p-3">Örnek Cümle</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr>
+                      <td class="p-3 font-medium">Tekil (Bu)</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هٰذَا</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هٰذِهِ</td>
+                      <td class="p-3 font-arabic text-base text-slate-700">هٰذَا وَلَدٌ <span class="text-xs text-slate-400 font-sans">(Bu bir çocuktur)</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">İkil (Bu ikisi)</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هٰذَانِ / هٰذَيْنِ</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">هٰتَانِ / هٰتَيْنِ</td>
+                      <td class="p-3 font-arabic text-base text-slate-700">هٰذَانِ كِتَابَانِ <span class="text-xs text-slate-400 font-sans">(Bu ikisi kitaptır)</span></td>
+                    </tr>
+                    <tr class="bg-slate-50/50">
+                      <td class="p-3 font-medium">Çoğul (Bunlar)</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold" colspan="2">هٰؤُلَاءِ <span class="text-xs text-slate-400 font-sans">(Ortak Kullanım)</span></td>
+                      <td class="p-3 font-arabic text-base text-slate-700">هٰؤُلَاءِ طُلَّابٌ <span class="text-xs text-slate-400 font-sans">(Bunlar öğrencilerdir)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-indigo-900 text-sm mb-2"><i class="fa-solid fa-arrow-right text-xs"></i> 2. Uzaktaki Nesne/Kişiler İçin (Şu / O / Onlar)</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-indigo-50 text-indigo-900 font-semibold border-b border-indigo-100">
+                      <th class="p-3">Sayı</th>
+                      <th class="p-3">Müzekker (Eril)</th>
+                      <th class="p-3">Müennes (Dişil)</th>
+                      <th class="p-3">Örnek Cümle</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr>
+                      <td class="p-3 font-medium">Tekil (Şu/O)</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">ذٰلِكَ</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">تِلْكَ</td>
+                      <td class="p-3 font-arabic text-base text-slate-700">ذٰلِكَ نَجْمٌ <span class="text-xs text-slate-400 font-sans">(Şu bir yıldızdır)</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 font-medium">İkil (Şu ikisi)</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">ذَانِكَ</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold">تَانِكَ</td>
+                      <td class="p-3 font-arabic text-base text-slate-700">تَانِكَ بِنْتَانِ <span class="text-xs text-slate-400 font-sans">(Şu ikisi kızdır)</span></td>
+                    </tr>
+                    <tr class="bg-slate-50/50">
+                      <td class="p-3 font-medium">Çoğul (Şunlar)</td>
+                      <td class="p-3 font-arabic text-xl text-indigo-600 font-bold" colspan="2">أُولٰئِكَ <span class="text-xs text-slate-400 font-sans">(Ortak Kullanım)</span></td>
+                      <td class="p-3 font-arabic text-base text-slate-700">أُولٰئِكَ مُعَلِّمُونَ <span class="text-xs text-slate-400 font-sans">(Şunlar öğretmenlerdir)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-indigo-900 text-sm mb-2"><i class="fa-solid fa-arrow-right text-xs"></i> 3. Yer / Mekan İşaret Zamirleri</h4>
+              <ul class="space-y-1 text-sm pl-4 list-disc text-slate-700 font-medium">
+                <li><strong class="font-arabic text-lg text-indigo-600">هنا</strong> : Burası / Burada</li>
+                <li><strong class="font-arabic text-lg text-indigo-600">هناك</strong> : Şurası / Orası</li>
+                <li><strong class="font-arabic text-lg text-indigo-600">هنالك</strong> : Ta orası / Çok uzaktaki bir yer</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      isim_tam: {
+        title: "İsim Tamlaması (اَلْإِضَافَةُ) & İkil ve Çoğul Durumları",
+        description: "En az iki ismin yanyana gelerek kurduğu mülkiyet ve sahiplik yapısıdır. İkil veya çoğul kelimeler tamlamada Muzaf (tamlanan) olduklarında özel bir kurala tabi tutulurlar.",
+        html: `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">İsim tamlamasında iki temel kural vardır: 1- Muzaf (tamlanan) asla <strong class="text-indigo-600">ال</strong> takısı ve tenvin almaz. 2- Muzafun İleyh (tamlayan) mecrur (esreli) olur.</p>
+            
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-sm text-amber-950 space-y-1">
+              <strong class="block"><i class="fa-solid fa-triangle-exclamation"></i> Muzaf İkil Veya Çoğul Olduğunda Nun (ن) Harfinin Düşmesi Kuralı:</strong>
+              <p class="text-xs text-amber-900 leading-relaxed">Eğer Muzaf olan kelime ikil (tesniye) veya düzenli eril çoğul (cemi müzekker salim) ise, tamlama kurulduğu anda kelimenin sonundaki <strong>Nûn (ن)</strong> harfi tamamen düşer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-2">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="text-xs text-slate-400 block mb-1">İkil Kelimede Nun Düşmesi (Öğrencinin iki kitabı):</span>
+                <p class="font-arabic text-2xl text-slate-800 font-bold mb-1">كِتَابَا الطَّالِبِ</p>
+                <p class="text-xs text-slate-500 leading-relaxed">Kelimenin aslı <span class="font-arabic">كِتَابَانِ</span> (iki kitap) idi. Tamlamada muzaf olunca sonundaki <strong>nûn (ن)</strong> harfi düşerek <span class="font-arabic font-semibold">كِتَابَا</span> oldu.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="text-xs text-slate-400 block mb-1">Çoğul Kelimede Nun Düşmesi (Okulun öğretmenleri):</span>
+                <p class="font-arabic text-2xl text-slate-800 font-bold mb-1">مُعَلِّمُو الْمَدْرَسَةِ</p>
+                <p class="text-xs text-slate-500 leading-relaxed">Kelimenin aslı <span class="font-arabic">مُعَلِّمُونَ</span> idi. Tamlamada muzaf olunca sonundaki <strong>nûn (ن)</strong> harfi düşerek <span class="font-arabic font-semibold">مُعَلِّمُو</span> oldu.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      sifat_tam: {
+        title: "Sıfat Tamlaması (اَلْمُرَكَّبُ التَّوْصِيفِيُّ) & Gayr-ı Âkil Kuralı",
+        description: "Arapçada sıfat, nitelediği isimden (Mevsuf) sonra gelir ve Mevsufa her yönden (cinsiyet, sayı, belirlilik, irab) 100% uymak zorundadır.",
+        html: `
+          <div class="space-y-4">
+            <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl text-sm text-indigo-950 space-y-1">
+              <strong class="block"><i class="fa-solid fa-circle-info"></i> Gayr-ı Âkil (Akılsız Çoğullar) Kuralı:</strong>
+              <p class="text-xs text-indigo-900 leading-relaxed">Arapçada insan dışındaki tüm varlıkların (hayvanlar, eşyalar, şehirler vb.) çoğulları gramer açısından <strong>tekil ve müennes (dişil)</strong> kabul edilir. Bu nedenle, akılsız bir çoğul ismin sıfatı da daima <strong>tekil dişil (müfred müennes)</strong> formda gelmek zorundadır!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-2">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="text-xs text-slate-400 block mb-1">Örnek 1 (Yeni kitaplar):</span>
+                <p class="font-arabic text-2xl text-slate-800 font-bold mb-1">كُتُبٌ جَدِيدَةٌ</p>
+                <p class="text-xs text-slate-500"><span class="font-arabic font-semibold">كُتُبٌ</span> (kitaplar) akılsız çoğul olduğu için, sıfatı olan <span class="font-arabic font-semibold">جَدِيدَةٌ</span> (yeni) kelimesi tekil ve müennes olarak gelmiştir.</p>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <span class="text-xs text-slate-400 block mb-1">Örnek 2 (Büyük şehirler):</span>
+                <p class="font-arabic text-2xl text-slate-800 font-bold mb-1">مُدُنٌ كَبِيرَةٌ</p>
+                <p class="text-xs text-slate-500"><span class="font-arabic font-semibold">مُدُنٌ</span> (şehirler) akılsız çoğul olduğundan, sıfatı olan <span class="font-arabic font-semibold">كَبِيرَةٌ</span> tekil müennes formda getirilmiştir.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      sayilar: {
+        title: "Sayılar ve Sayılanlar (اَلْأَعْدَادُ) - Akademik Kılavuz",
+        description: "Arapçada sayılar, sayılan varlığın (ma'dûd) cinsiyetine göre eril ve dişil olarak yapı değiştirir. 1-20 arası tekil sayılar, onluk birimler, yüz, bin ve büyük sayıların okunuş formülleri aşağıda tablolar halinde sunulmuştur.",
+        html: `
+          <div class="space-y-6 text-sm">
+            <!-- 1 - 10 Sayıları -->
+            <div>
+              <h4 class="font-bold text-indigo-900 border-b border-indigo-100 pb-1 mb-2"><i class="fa-solid fa-list-ol mr-1"></i> 1'den 10'a Kadar Sayılar</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th class="p-2 border border-slate-200">Sayı</th>
+                      <th class="p-2 border border-slate-200">Müzekker (Eril Sayılan İçin)</th>
+                      <th class="p-2 border border-slate-200">Müennes (Dişil Sayılan İçin)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="p-2 border border-slate-200 font-bold">1</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">وَاحِدٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">وَاحِدَةٌ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">2</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">اِثْنَانِ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">اِثْنَتَانِ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">3</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَلَاثَةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَلَاثٌ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">4</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">أَرْبَعَةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">أَرْبَعٌ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">5</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">خَمْسَةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">خَمْسٌ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">6</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سِتَّةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سِتٌّ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">7</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سَبْعَةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سَبْعٌ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">8</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَمَانِيَةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَمَانٍ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">9</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">تِسْعَةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">تِسْعٌ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">10</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">عَشَرَةٌ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">عَشْرٌ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 11 - 20 Sayıları -->
+            <div>
+              <h4 class="font-bold text-indigo-900 border-b border-indigo-100 pb-1 mb-2"><i class="fa-solid fa-list-ol mr-1"></i> 11'den 20'ye Kadar Sayılar</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th class="p-2 border border-slate-200">Sayı</th>
+                      <th class="p-2 border border-slate-200">Müzekker (Eril Sayılan İçin)</th>
+                      <th class="p-2 border border-slate-200">Müennes (Dişil Sayılan İçin)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="p-2 border border-slate-200 font-bold">11</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">أَحَدَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">إِحْدَى عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">12</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">اِثْنَا عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">اِثْنَتَا عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">13</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَلَاثَةَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَلَاثَ عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">14</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">أَرْبَعَةَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">أَرْبَعَ عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">15</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">خَمْسَةَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">خَمْسَ عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">16</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سِتَّةَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سِتَّ عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">17</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سَبْعَةَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">سَبْعَ عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">18</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَمَانِيَةَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">ثَمَانِيَ عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">19</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">تِسْعَةَ عَشَرَ</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700">تِسْعَ عَشْرَةَ</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">20</td><td class="p-2 border border-slate-200 font-arabic text-lg text-indigo-700" colspan="2">عِشْرُونَ <span class="text-xs font-sans font-normal text-slate-400">(Ortak Çekim)</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Onluklar, Yüz ve Bin Birimleri -->
+            <div>
+              <h4 class="font-bold text-indigo-900 border-b border-indigo-100 pb-1 mb-2"><i class="fa-solid fa-list-ol mr-1"></i> Onluklar, Yüz ve Bin Birimleri</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <span class="text-slate-400 block text-xs">30</span>
+                  <strong class="font-arabic text-lg text-slate-800">ثَلَاثُونَ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <span class="text-slate-400 block text-xs">40</span>
+                  <strong class="font-arabic text-lg text-slate-800">أَرْبَعُونَ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <span class="text-slate-400 block text-xs">50</span>
+                  <strong class="font-arabic text-lg text-slate-800">خَمْسُونَ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <span class="text-slate-400 block text-xs">60</span>
+                  <strong class="font-arabic text-lg text-slate-800">سِتُّونَ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <span class="text-slate-400 block text-xs">70</span>
+                  <strong class="font-arabic text-lg text-slate-800">سَبْعُونَ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <span class="text-slate-400 block text-xs">80</span>
+                  <strong class="font-arabic text-lg text-slate-800">ثَمَانُونَ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <span class="text-slate-400 block text-xs">90</span>
+                  <strong class="font-arabic text-lg text-slate-800">تِسْعُونَ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center bg-indigo-50/50">
+                  <span class="text-indigo-400 block text-xs">100</span>
+                  <strong class="font-arabic text-lg text-indigo-700">مِائَةٌ</strong>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center bg-emerald-50/50 col-span-2 sm:col-span-4">
+                  <span class="text-emerald-400 block text-xs">1000 (Bin)</span>
+                  <strong class="font-arabic text-xl text-emerald-700">أَلْفٌ</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Büyük ve Birleşik Sayıların Okunuş Formülü -->
+            <div class="bg-indigo-50/30 p-4 rounded-xl border border-indigo-100 space-y-3">
+              <strong class="text-indigo-950 block"><i class="fa-solid fa-calculator mr-1"></i> Üç Basamaklı Birleşik Sayıların Çekim Formülü:</strong>
+              <p class="text-xs text-indigo-900 leading-relaxed">Arapçada birleşik büyük sayılar okunurken önce <strong>Yüzler basamağı</strong> söylenir, ardından araya 've' (<strong class="font-arabic">وَ</strong>) getirilerek önce <strong>Birler</strong> sonra <strong>Onlar</strong> basamağı okunur. (Yüzler + Birler + Onlar sıralaması uygulanır).</p>
+              
+              <div class="space-y-2 pt-2">
+                <div class="bg-white p-3 rounded-lg border border-slate-200 flex justify-between items-center flex-wrap gap-2">
+                  <span class="text-xs font-semibold text-slate-600">Örnek 1 (345):</span>
+                  <span class="font-arabic text-lg font-bold text-slate-900">ثَلَاثُمِائَةٍ وَخَمْسَةٌ وَأَرْبَعُونَ</span>
+                  <span class="text-xs text-slate-400 italic font-sans">(Selâsumietin ve hamsatün ve erbaûne)</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 flex justify-between items-center flex-wrap gap-2">
+                  <span class="text-xs font-semibold text-slate-600">Örnek 2 (572):</span>
+                  <span class="font-arabic text-lg font-bold text-slate-900">خَمْسُمِائَةٍ وَاثْنَانِ وَسَبْعُونَ</span>
+                  <span class="text-xs text-slate-400 italic font-sans">(Hamsumietin vesnâni ve seb'ûne)</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200 flex justify-between items-center flex-wrap gap-2">
+                  <span class="text-xs font-semibold text-slate-600">Örnek 3 (1345 - Bin üç yüz kırk beş):</span>
+                  <span class="font-arabic text-lg font-bold text-slate-900">أَلْفٌ وَثَلَاثُمِائَةٍ وَخَمْسَةٌ وَأَرْبَعُونَ</span>
+                  <span class="text-xs text-slate-400 italic font-sans">(Elfin ve selâsumietin ve hamsatün ve erbaûne)</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        `
+      },
+      saatler: {
+        title: "Saatlerin Tam Çekimi (اَلسَّاعَاتُ) & Çeyrek, Buçuk, Kala, Geçe",
+        description: "Arapçada saatler dişil sıra sayıları kullanılarak ifade edilir. Saatlere ek olarak geçiyor, var, buçuk, çeyrek gibi tüm zaman birimleri kullanılır.",
+        html: `
+          <div class="space-y-4 text-sm">
+            <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+              <strong class="text-indigo-950 block mb-2"><i class="fa-solid fa-clock"></i> Saatlerin Temel Zaman Ekleri:</strong>
+              <ul class="grid grid-cols-2 gap-2 text-xs font-semibold pl-2">
+                <li><strong class="font-arabic text-lg text-indigo-700">وَ</strong> : Geçe / Ve</li>
+                <li><strong class="font-arabic text-lg text-indigo-700">إِلَّا</strong> : Kala / Var</li>
+                <li><strong class="font-arabic text-lg text-indigo-700">النِّصْفُ</strong> : Buçuk (30 dk)</li>
+                <li><strong class="font-arabic text-lg text-indigo-700">الرُّبْعُ</strong> : Çeyrek (15 dk)</li>
+              </ul>
+            </div>
+
+            <!-- Tüm Saatler Tablosu (1 - 12) -->
+            <div>
+              <h4 class="font-bold text-slate-950 border-b border-slate-200 pb-1 mb-2"><i class="fa-solid fa-list-ol mr-1"></i> Tüm Saat Çekimleri</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-50">
+                    <tr>
+                      <th class="p-2 border border-slate-200">Saat</th>
+                      <th class="p-2 border border-slate-200">Arapça Yazılışı</th>
+                      <th class="p-2 border border-slate-200">Okunuşu</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 1</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الْوَاحِدَةُ</td><td class="p-2 border border-slate-200">Es-sâatü'l-vâhideh</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 2</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الثَّانِيَةُ</td><td class="p-2 border border-slate-200">Es-sâatü's-sâniyeh</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 3</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الثَّالِثَةُ</td><td class="p-2 border border-slate-200">Es-sâatü's-sâliseh</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 4</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الرَّابِعَةُ</td><td class="p-2 border border-slate-200">Es-sâatü'r-râbi'ah</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 5</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الْخَامِسَةُ</td><td class="p-2 border border-slate-200">Es-sâatü'l-hâmiseh</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 6</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ السَّادِسَةُ</td><td class="p-2 border border-slate-200">Es-sâatü's-sâdiseh</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 7</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ السَّابِعَةُ</td><td class="p-2 border border-slate-200">Es-sâatü's-sâbi'ah</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 8</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الثَّامِنَةُ</td><td class="p-2 border border-slate-200">Es-sâatü't-sâmineh</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 9</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ التَّاسِعَةُ</td><td class="p-2 border border-slate-200">Es-sâatü't-tâsi'ah</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 10</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الْعَاشِرَةُ</td><td class="p-2 border border-slate-200">Es-sâatü'l-âşireh</td></tr>
+                    <tr><td class="p-2 border border-slate-200 font-bold">Saat 11</td><td class="p-2 border border-slate-200 font-arabic text-base text-indigo-700 font-bold">اَلسَّاعَةُ الْحَادِيَةَ عَشْرَةَ</td>
+                    <td class="p-3">Es-sâatü'l-hâdiyete 'aşrate</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold text-indigo-900 bg-indigo-50/10">Saat 12 (On iki)</td>
+                    <td class="p-3 font-arabic text-lg text-indigo-700 font-bold">اَلسَّاعَةُ الثَّانِيَةَ عَشْرَةَ</td>
+                    <td class="p-3 font-medium text-slate-700">Es-sâatü's-sâniyete 'aşrate</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      nisbe: {
+        title: "Nisbe (Aidiyet) Ya'sı (يَاءُ النِّسْبَةِ) & Çekimleri",
+        description: "Kelimenin sonuna eklenen şeddeli Ya (يٌّ / يَّةٌ) harfidir. Ülke, şehir, millet veya aidiyet bildirir. Eril ve dişil çekimleri mevcuttur.",
+        html: `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">Kelimenin sonunda yuvarlak te (ة) veya elif gibi harfler varsa düşer, yerine şeddeli ya getirilir:</p>
+            <div class="overflow-x-auto text-sm">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-indigo-50 text-indigo-900 font-semibold border-b border-indigo-100">
+                    <th class="p-3">Ülke/Şehir</th>
+                    <th class="p-3">Eril Çekim (Müzekker)</th>
+                    <th class="p-3">Dişil Çekim (Müennes)</th>
+                    <th class="p-3">Örnek Cümle</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-semibold">
+                  <tr>
+                    <td class="p-3 font-arabic text-lg text-slate-700">تُرْكِيَا <span class="text-xs font-sans font-normal text-slate-400 block">(Türkiye)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600">تُرْكِيٌّ <span class="text-xs font-sans font-normal text-slate-400 block">(Türk erkek)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600">تُرْكِيَّةٌ <span class="text-xs font-sans font-normal text-slate-400 block">(Türk kadın)</span></td>
+                    <td class="p-3 font-arabic text-base text-slate-700">هِيَ تُرْكِيَّةٌ <span class="text-xs font-sans font-normal text-slate-400 block">(O bir Türktür)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-arabic text-lg text-slate-700">سُورِيَا <span class="text-xs font-sans font-normal text-slate-400 block">(Suriye)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600">سُورِيٌّ <span class="text-xs font-sans font-normal text-slate-400 block">(Suriyeli erkek)</span></td>
+                    <td class="p-3 font-arabic text-xl text-indigo-600">سُورِيَّةٌ <span class="text-xs font-sans font-normal text-slate-400 block">(Suriyeli kadın)</span></td>
+                    <td class="p-3 font-arabic text-base text-slate-700">هِيَ سُورِيَّةٌ <span class="text-xs font-sans font-normal text-slate-400 block">(O bir Suriyelidir)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      harf_cer: {
+        title: "Harf-i Cerlerin 14 Zamirle Bitişik Çekimi",
+        description: "Arapçada en çok kullanılan harf-i cerler şahıs zamirleriyle birleştiğinde, zamirler bitişik (muttasıl) hale gelir.",
+        html: `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">Örnek olarak <strong class="font-arabic text-base text-slate-800">إِلَى</strong> (E-A yönelme) harf-i cerinin 14 zamirli çekim tablosu:</p>
+            <div class="overflow-x-auto text-sm">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-indigo-50 text-indigo-900 font-semibold border-b border-indigo-100">
+                    <th class="p-3">Grup</th>
+                    <th class="p-3">Tekil (Müfred)</th>
+                    <th class="p-3">İkil (Tesniye)</th>
+                    <th class="p-3">Çoğul (Cemi)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium">
+                  <tr>
+                    <td class="p-3 font-semibold">Müzekker Gâib (Ona)</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْهِ</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْهُمَا</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْهِمْ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Müennes Gâibe (Ona)</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْهَا</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْهُمَا</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْهِنَّ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Müzekker Muhâtab (Sana)</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْكَ</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْكُمَا</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْكُمْ</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Müennes Muhâtabe (Sana)</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْكِ</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْكُمَا</td>
+                    <td class="p-3 font-arabic text-lg">إِلَيْكُنَّ</td>
+                  </tr>
+                  <tr class="bg-emerald-50/50">
+                    <td class="p-3 font-semibold">Mütekellim (Bana/Bize)</td>
+                    <td class="p-3 font-arabic text-lg font-bold text-emerald-700">إِلَيَّ</td>
+                    <td class="p-3 font-arabic text-lg font-bold text-emerald-700" colspan="2">إِلَيْنَا</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      fiiller50: {
+        title: "Günlük Hayatta En Sık Kullanılan 50 Arapça Fiil",
+        description: "Aşağıdaki listede, günlük konuşmada en çok tercih edilen 50 temel fiilin Mazi (Geçmiş), Muzari (Şimdiki) ve Masdar çekimleri Türkçe karşılıklarıyla yer almaktadır.",
+        html: `
+          <div class="space-y-4">
+            <!-- Search bar -->
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+              <input type="text" id="verb-search-input" onkeyup="filterVerbsTable()" placeholder="Fiil veya anlam ara..." class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div class="overflow-x-auto max-h-[480px] border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-sm" id="verbs-50-table">
+                <thead class="bg-indigo-50 text-indigo-900 font-semibold sticky top-0 z-10">
+                  <tr>
+                    <th class="p-3">Sıra</th>
+                    <th class="p-3">Mazi (Geçmiş)</th>
+                    <th class="p-3">Muzari (Şimdiki)</th>
+                    <th class="p-3">Masdar (İsim)</th>
+                    <th class="p-3">Türkçe Anlamı</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium font-sans">
+                  <!-- JS dynamically populates here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    let wordPool = [];         
+    let currentMode = 'flashcards'; 
+    let currentDirection = 'ar-tr'; 
+
+    // Flashcard State
+    let flashcardIndex = 0;
+    let isFlipped = false;
+
+    // Quiz State
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizCorrectCount = 0;
+    let quizTotalQuestionsCount = 10;
+
+    // Matching State
+    let matchingSelectedCard = null;
+    let matchingMatchedPairsCount = 0;
+    let totalPairsInGame = 8; 
+
+    // --- APPLICATION LOGIC ---
+
+    document.addEventListener("DOMContentLoaded", () => {
+      onFilterChange();
+    });
+
+    function onFilterChange() {
+      const selectedUnit = document.getElementById("unit-select").value;
+      const selectedCategory = document.getElementById("category-select").value;
+
+      let tempPool = [];
+
+      database.uniteler.forEach(unite => {
+        if (selectedUnit === 'all' || unite.unite_no == selectedUnit) {
+          Object.keys(unite.icerik).forEach(categoryKey => {
+            let mappedCategory = 'diğer';
+            if (categoryKey.includes('isim')) mappedCategory = 'isimler';
+            else if (categoryKey.includes('fiil')) mappedCategory = 'fiiller';
+            else if (categoryKey.includes('sifat') || categoryKey.includes('sıklık') || categoryKey.includes('zarf')) mappedCategory = 'sifatlar';
+            else if (categoryKey.includes('kalip') || categoryKey.includes('kalıp')) mappedCategory = 'kaliplar';
+
+            if (selectedCategory === 'all' || selectedCategory === mappedCategory) {
+              unite.icerik[categoryKey].forEach(item => {
+                tempPool.push({
+                  arapca: item.arapca.trim(),
+                  turkce: item.turkce.trim(),
+                  unite: unite.unite_no,
+                  kategori: mappedCategory
+                });
+              });
+            }
+          });
+        }
+      });
+
+      const uniqueMap = new Map();
+      tempPool.forEach(item => {
+        uniqueMap.set(item.arapca + '___' + item.turkce, item);
+      });
+      wordPool = Array.from(uniqueMap.values());
+
+      document.getElementById("pool-count-text").innerHTML = `Havuzda şu an filtrelerinize uygun <strong>${wordPool.length}</strong> ifade var.`;
+
+      if (wordPool.length === 0) {
+        document.getElementById("empty-state").classList.remove("hidden");
+        document.getElementById("flashcards-view").classList.add("hidden");
+        document.getElementById("quiz-view").classList.add("hidden");
+        document.getElementById("matching-view").classList.add("hidden");
+        document.getElementById("grammar-view").classList.add("hidden");
+      } else {
+        document.getElementById("empty-state").classList.add("hidden");
+        switchMode(currentMode);
+      }
+    }
+
+    function setDirection(dir) {
+      currentDirection = dir;
+      const arTrBtn = document.getElementById("dir-ar-tr-btn");
+      const trArBtn = document.getElementById("dir-tr-ar-btn");
+
+      if (dir === 'ar-tr') {
+        arTrBtn.className = "py-2 text-xs font-medium rounded-lg text-center bg-white text-slate-800 shadow-sm";
+        trArBtn.className = "py-2 text-xs font-medium rounded-lg text-center text-slate-600 hover:text-slate-900";
+      } else {
+        trArBtn.className = "py-2 text-xs font-medium rounded-lg text-center bg-white text-slate-800 shadow-sm";
+        arTrBtn.className = "py-2 text-xs font-medium rounded-lg text-center text-slate-600 hover:text-slate-900";
+      }
+
+      if (currentMode === 'flashcards' && wordPool.length > 0) {
+        showFlashcard();
+      } else if (currentMode === 'quiz' && wordPool.length > 0) {
+        restartQuiz();
+      }
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      
+      const modes = ['flashcards', 'quiz', 'matching', 'grammar'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`mode-${m}-btn`);
+        if (m === mode) {
+          btn.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-indigo-600 shadow-sm";
+        } else {
+          btn.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-600 hover:text-slate-900";
+        }
+      });
+
+      document.getElementById("flashcards-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("matching-view").classList.add("hidden");
+      document.getElementById("grammar-view").classList.add("hidden");
+      document.getElementById("main-sidebar").classList.remove("hidden");
+
+      if (wordPool.length === 0) {
+        document.getElementById("empty-state").classList.remove("hidden");
+        return;
+      }
+
+      if (mode === 'flashcards') {
+        document.getElementById("flashcards-view").classList.remove("hidden");
+        flashcardIndex = 0;
+        showFlashcard();
+      } else if (mode === 'quiz') {
+        document.getElementById("quiz-view").classList.remove("hidden");
+        restartQuiz();
+      } else if (mode === 'matching') {
+        document.getElementById("matching-view").classList.remove("hidden");
+        initMatchingGame();
+      } else if (mode === 'grammar') {
+        document.getElementById("grammar-view").classList.remove("hidden");
+        document.getElementById("main-sidebar").classList.add("hidden"); 
+        showGrammarTopic('zamirler');
+      }
+    }
+
+    // --- FLASHCARDS ---
+    function showFlashcard() {
+      if (wordPool.length === 0) return;
+      
+      const cardEl = document.getElementById("flashcard");
+      cardEl.classList.remove("rotate-y-180");
+      isFlipped = false;
+
+      const item = wordPool[flashcardIndex];
+
+      if (currentDirection === 'ar-tr') {
+        document.getElementById("card-front-text").innerText = item.arapca;
+        document.getElementById("card-front-text").className = "text-2xl sm:text-3xl md:text-4xl font-bold font-arabic leading-relaxed text-slate-800 py-4";
+        document.getElementById("card-front-type").innerText = `Arapça (${getFriendlyCategoryName(item.kategori)})`;
+
+        document.getElementById("card-back-text").innerText = item.turkce;
+        document.getElementById("card-back-type").innerText = "Türkçe Anlamı";
+      } else {
+        document.getElementById("card-front-text").innerText = item.turkce;
+        document.getElementById("card-front-text").className = "text-xl sm:text-2xl md:text-3xl font-semibold leading-normal text-slate-800 py-4";
+        document.getElementById("card-front-type").innerText = `Türkçe (${getFriendlyCategoryName(item.kategori)})`;
+
+        document.getElementById("card-back-text").innerText = item.arapca;
+        document.getElementById("card-back-type").innerText = "Arapça Karşılığı";
+      }
+
+      document.getElementById("card-index-current").innerText = flashcardIndex + 1;
+      document.getElementById("card-index-total").innerText = wordPool.length;
+    }
+
+    function toggleCardFlip() {
+      const cardEl = document.getElementById("flashcard");
+      if (isFlipped) {
+        cardEl.classList.remove("rotate-y-180");
+      } else {
+        cardEl.classList.add("rotate-y-180");
+      }
+      isFlipped = !isFlipped;
+    }
+
+    function nextCard() {
+      if (wordPool.length === 0) return;
+      flashcardIndex = (flashcardIndex + 1) % wordPool.length;
+      showFlashcard();
+    }
+
+    function prevCard() {
+      if (wordPool.length === 0) return;
+      flashcardIndex = (flashcardIndex - 1 + wordPool.length) % wordPool.length;
+      showFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      if (wordPool.length === 0) return;
+      wordPool.sort(() => Math.random() - 0.5);
+      flashcardIndex = 0;
+      showFlashcard();
+    }
+
+    // --- QUIZ ---
+    function restartQuiz() {
+      if (wordPool.length === 0) return;
+      quizTotalQuestionsCount = Math.min(10, wordPool.length);
+      const shuffled = [...wordPool].sort(() => Math.random() - 0.5);
+      quizQuestions = shuffled.slice(0, quizTotalQuestionsCount);
+      quizIndex = 0;
+      quizCorrectCount = 0;
+      showQuizQuestion();
+    }
+
+    function showQuizQuestion() {
+      if (quizQuestions.length === 0) return;
+
+      const currentQuestion = quizQuestions[quizIndex];
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.classList.add("hidden");
+
+      document.getElementById("quiz-progress-text").innerText = `${quizIndex + 1}/${quizTotalQuestionsCount}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((quizIndex + 1) / quizTotalQuestionsCount) * 100}%`;
+      document.getElementById("quiz-score-text").innerText = `${quizCorrectCount} Doğru`;
+
+      const questionTextEl = document.getElementById("quiz-question-word");
+      if (currentDirection === 'ar-tr') {
+        questionTextEl.innerText = currentQuestion.arapca;
+        questionTextEl.className = "text-2xl md:text-3xl font-bold leading-relaxed text-slate-900 font-arabic";
+      } else {
+        questionTextEl.innerText = currentQuestion.turkce;
+        questionTextEl.className = "text-xl md:text-2xl font-semibold leading-normal text-slate-900";
+      }
+
+      let options = [currentQuestion];
+      const distractors = wordPool.filter(w => w.arapca !== currentQuestion.arapca);
+      distractors.sort(() => Math.random() - 0.5);
+      for (let i = 0; i < Math.min(3, distractors.length); i++) {
+        options.push(distractors[i]);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const choicesContainer = document.getElementById("quiz-choices-container");
+      choicesContainer.innerHTML = '';
+
+      options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left px-5 py-4 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all rounded-2xl flex items-center justify-between group";
+        let labelText = currentDirection === 'ar-tr' ? option.turkce : option.arapca;
+        let arabicSpanClass = currentDirection === 'tr-ar' ? "font-arabic text-lg font-medium" : "text-sm";
+
+        btn.innerHTML = `
+          <span class="${arabicSpanClass} text-slate-700 font-medium">${labelText}</span>
+          <span class="w-6 h-6 rounded-full border border-slate-200 flex items-center justify-center text-xs text-transparent group-hover:border-slate-300 bg-white"><i class="fa-solid fa-check"></i></span>
+        `;
+        btn.onclick = () => handleChoiceSelection(btn, option, currentQuestion);
+        choicesContainer.appendChild(btn);
+      });
+    }
+
+    function handleChoiceSelection(clickedBtn, selectedOption, correctOption) {
+      const choicesContainer = document.getElementById("quiz-choices-container");
+      const buttons = choicesContainer.querySelectorAll("button");
+      buttons.forEach(btn => btn.disabled = true);
+
+      const isCorrect = selectedOption.arapca === correctOption.arapca;
+
+      if (isCorrect) {
+        quizCorrectCount++;
+        clickedBtn.className = "w-full text-left px-5 py-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl flex items-center justify-between shadow-sm transition-all";
+        clickedBtn.querySelector("span:last-child").className = "w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-xs text-white";
+      } else {
+        clickedBtn.className = "w-full text-left px-5 py-4 bg-rose-50 border-2 border-rose-500 rounded-2xl flex items-center justify-between shadow-sm transition-all";
+        clickedBtn.querySelector("span:last-child").innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+        clickedBtn.querySelector("span:last-child").className = "w-6 h-6 rounded-full bg-rose-500 flex items-center justify-center text-xs text-white";
+
+        buttons.forEach(btn => {
+          const matchTarget = currentDirection === 'ar-tr' ? correctOption.turkce : correctOption.arapca;
+          if (btn.querySelector("span:first-child").innerText === matchTarget) {
+            btn.className = "w-full text-left px-5 py-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl flex items-center justify-between transition-all";
+            btn.querySelector("span:last-child").className = "w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-xs text-white";
+          }
+        });
+      }
+      document.getElementById("quiz-score-text").innerText = `${quizCorrectCount} Doğru`;
+      document.getElementById("quiz-next-btn").classList.remove("hidden");
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      if (quizIndex < quizTotalQuestionsCount) {
+        showQuizQuestion();
+      } else {
+        const choicesContainer = document.getElementById("quiz-choices-container");
+        choicesContainer.innerHTML = '';
+        document.getElementById("quiz-question-word").innerText = "Sınav Tamamlandı!";
+        document.getElementById("quiz-question-word").className = "text-2xl font-bold text-slate-800";
+        
+        const accuracy = Math.round((quizCorrectCount / quizTotalQuestionsCount) * 100);
+        choicesContainer.innerHTML = `
+          <div class="col-span-2 text-center p-6 bg-slate-50 border border-slate-100 rounded-2xl space-y-3">
+            <p class="text-sm text-slate-500">Skorunuz ve Başarı Oranınız:</p>
+            <h4 class="text-3xl font-extrabold text-indigo-600">${quizCorrectCount} / ${quizTotalQuestionsCount}</h4>
+            <p class="text-sm font-semibold text-emerald-600">Başarı Yüzdesi: %${accuracy}</p>
+          </div>
+        `;
+        document.getElementById("quiz-next-btn").classList.add("hidden");
+      }
+    }
+
+    // --- MATCHING ---
+    function initMatchingGame() {
+      if (wordPool.length === 0) return;
+
+      const gridContainer = document.getElementById("matching-grid");
+      const winScreen = document.getElementById("matching-win-screen");
+      
+      gridContainer.classList.remove("hidden");
+      winScreen.classList.add("hidden");
+
+      matchingSelectedCard = null;
+      matchingMatchedPairsCount = 0;
+      totalPairsInGame = Math.min(8, wordPool.length);
+
+      const shuffledPool = [...wordPool].sort(() => Math.random() - 0.5);
+      const selectedWords = shuffledPool.slice(0, totalPairsInGame);
+
+      let cards = [];
+      selectedWords.forEach((word, index) => {
+        cards.push({ id: index, text: word.arapca, type: 'arapca' });
+        cards.push({ id: index, text: word.turkce, type: 'turkce' });
+      });
+
+      cards.sort(() => Math.random() - 0.5);
+
+      gridContainer.innerHTML = '';
+      cards.forEach(card => {
+        const cardDiv = document.createElement("div");
+        cardDiv.className = "bg-white border border-slate-200 hover:border-indigo-400 p-3 rounded-xl cursor-pointer flex items-center justify-center text-center transition-all min-h-[70px] select-none hover:shadow-sm";
+        
+        if (card.type === 'arapca') {
+          cardDiv.innerHTML = `<span class="font-arabic text-base font-bold text-slate-800 leading-relaxed">${card.text}</span>`;
+        } else {
+          cardDiv.innerHTML = `<span class="text-xs font-medium text-slate-600 leading-snug">${card.text}</span>`;
+        }
+
+        cardDiv.onclick = () => handleMatchingCardClick(cardDiv, card);
+        gridContainer.appendChild(cardDiv);
+      });
+    }
+
+    function handleMatchingCardClick(cardDiv, cardData) {
+      if (cardDiv.classList.contains('bg-emerald-100') || cardDiv.classList.contains('border-indigo-600')) {
+        return;
+      }
+
+      if (!matchingSelectedCard) {
+        matchingSelectedCard = { el: cardDiv, data: cardData };
+        cardDiv.className = "bg-indigo-50 border-2 border-indigo-600 p-3 rounded-xl cursor-pointer flex items-center justify-center text-center transition-all min-h-[70px] select-none shadow-sm";
+      } else {
+        const firstCard = matchingSelectedCard;
+        if (firstCard.el === cardDiv) {
+          cardDiv.className = "bg-white border border-slate-200 hover:border-indigo-400 p-3 rounded-xl cursor-pointer flex items-center justify-center text-center transition-all min-h-[70px] select-none";
+          matchingSelectedCard = null;
+          return;
+        }
+
+        if (firstCard.data.id === cardData.id && firstCard.data.type !== cardData.type) {
+          firstCard.el.className = "bg-emerald-500 text-white p-3 rounded-xl flex items-center justify-center text-center transition-all min-h-[70px] select-none scale-95 opacity-40 pointer-events-none";
+          cardDiv.className = "bg-emerald-500 text-white p-3 rounded-xl flex items-center justify-center text-center transition-all min-h-[70px] select-none scale-95 opacity-40 pointer-events-none";
+          
+          matchingMatchedPairsCount++;
+          matchingSelectedCard = null;
+
+          if (matchingMatchedPairsCount === totalPairsInGame) {
+            setTimeout(() => {
+              document.getElementById("matching-grid").classList.add("hidden");
+              document.getElementById("matching-win-screen").classList.remove("hidden");
+            }, 600);
+          }
+        } else {
+          cardDiv.className = "bg-rose-50 border-2 border-rose-500 p-3 rounded-xl flex items-center justify-center text-center min-h-[70px] select-none shake-animation";
+          firstCard.el.className = "bg-rose-50 border-2 border-rose-500 p-3 rounded-xl flex items-center justify-center text-center min-h-[70px] select-none shake-animation";
+
+          matchingSelectedCard = null;
+
+          setTimeout(() => {
+            if (!firstCard.el.classList.contains('bg-emerald-500')) {
+              firstCard.el.className = "bg-white border border-slate-200 hover:border-indigo-400 p-3 rounded-xl cursor-pointer flex items-center justify-center text-center transition-all min-h-[70px] select-none";
+            }
+            if (!cardDiv.classList.contains('bg-emerald-500')) {
+              cardDiv.className = "bg-white border border-slate-200 hover:border-indigo-400 p-3 rounded-xl cursor-pointer flex items-center justify-center text-center transition-all min-h-[70px] select-none";
+            }
+          }, 800);
+        }
+      }
+    }
+
+    // --- GRAMMAR CONTROLLER ---
+    function showGrammarTopic(topicKey) {
+      const activeTopic = grammarDatabase[topicKey];
+      if (!activeTopic) return;
+
+      const sidebar = document.getElementById("grammar-view").firstElementChild;
+      sidebar.querySelectorAll("button").forEach(btn => {
+        btn.className = "w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slate-600 hover:bg-slate-50 whitespace-nowrap";
+      });
+
+      const activeBtn = document.getElementById(`g-topic-${topicKey}`);
+      if (activeBtn) {
+        activeBtn.className = "w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-50 text-indigo-700 whitespace-nowrap";
+      }
+
+      const contentArea = document.getElementById("grammar-content-area");
+      contentArea.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">${activeTopic.title}</h3>
+            <p class="text-xs text-slate-400 mt-1">Detaylı Gramer ve Dil Bilgisi Rehberi</p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl text-sm text-indigo-950 font-medium leading-relaxed">
+            ${activeTopic.description}
+          </div>
+          <div>
+            ${activeTopic.html}
+          </div>
+        </div>
+      `;
+
+      if (topicKey === 'fiiller50') {
+        renderVerbs50Table();
+      }
+    }
+
+    // --- 50 FİİL TABLOSU OLUŞTURUCU VE ARAMA MOTORU ---
+    function renderVerbs50Table() {
+      const tbody = document.querySelector("#verbs-50-table tbody");
+      if (!tbody) return;
+
+      tbody.innerHTML = verbs50Database.map((verb, idx) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="p-3 text-slate-400 text-xs">${idx + 1}</td>
+          <td class="p-3 font-arabic text-lg text-indigo-600 font-bold">${verb.mazi}</td>
+          <td class="p-3 font-arabic text-lg text-indigo-600 font-bold">${verb.muzari}</td>
+          <td class="p-3 font-arabic text-lg text-emerald-700 font-bold">${verb.masdar}</td>
+          <td class="p-3 text-slate-700 text-xs sm:text-sm font-semibold">${verb.tr}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterVerbsTable() {
+      const input = document.getElementById("verb-search-input");
+      const filter = input.value.toLowerCase();
+      const table = document.getElementById("verbs-50-table");
+      const tr = table.getElementsByTagName("tr");
+
+      for (let i = 1; i < tr.length; i++) {
+        let match = false;
+        const tds = tr[i].getElementsByTagName("td");
+        for (let j = 1; j < tds.length; j++) {
+          if (tds[j]) {
+            const txtValue = tds[j].textContent || tds[j].innerText;
+            if (txtValue.toLowerCase().indexOf(filter) > -1) {
+              match = true;
+            }
+          }
+        }
+        tr[i].style.display = match ? "" : "none";
+      }
+    }
+
+    function getFriendlyCategoryName(key) {
+      switch(key) {
+        case 'isimler': return 'İsim';
+        case 'fiiller': return 'Fiil';
+        case 'sifatlar': return 'Sıfat / Zarf';
+        case 'kaliplar': return 'Kalıp İfade';
+        default: return 'Diğer';
+      }
+    }
+  </script>
+</body>
+</html>
